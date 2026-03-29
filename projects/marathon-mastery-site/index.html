@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Riverlight Run Weekend is a fictional community marathon microsite built with semantic HTML and responsive CSS."
+    />
+    <title>Riverlight Run Weekend</title>
+    <script>
+      (function () {
+        try {
+          var storedTheme = localStorage.getItem("wdb015_theme");
+          var theme =
+            storedTheme ||
+            (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+          document.documentElement.dataset.theme = theme;
+        } catch (error) {
+          document.documentElement.dataset.theme = "dark";
+        }
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+      <nav class="site-nav" aria-label="Primary">
+        <a class="brand" href="#top">Riverlight Run</a>
+        <div class="site-nav__cluster">
+          <div class="site-nav__links">
+            <a href="#weekend">Weekend</a>
+            <a href="#schedule">Schedule</a>
+            <a href="#faq">FAQ</a>
+            <a href="#register">Register</a>
+          </div>
+          <div class="theme-toggle" role="group" aria-label="Choose color theme">
+            <button class="theme-toggle__option" type="button" data-theme-value="light">
+              Day
+            </button>
+            <button class="theme-toggle__option" type="button" data-theme-value="dark">
+              Night
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <section class="hero" id="top">
+        <div class="hero__content">
+          <p class="eyebrow">Community Run Weekend · October 18-19</p>
+          <h1>Run the river at sunrise. Stay for the full city pulse.</h1>
+          <p class="hero__copy">
+            Riverlight Run Weekend blends a fast, scenic course with neighborhood
+            energy, live music, and a beginner-friendly event flow. Built to
+            demonstrate strong HTML structure, tables, lists, links, and forms.
+          </p>
+          <div class="hero__actions">
+            <a class="button button--solid" href="#register">Register now</a>
+            <a class="button button--ghost" href="#schedule">View schedule</a>
+          </div>
+        </div>
+
+        <div class="hero__stats" aria-label="Event quick facts">
+          <p><strong>3</strong><span>Race distances</span></p>
+          <p><strong>2</strong><span>Festival days</span></p>
+          <p><strong>1</strong><span>Riverfront finish line</span></p>
+        </div>
+      </section>
+    </header>
+
+    <main id="main">
+      <section class="section section--intro" id="weekend">
+        <div class="section__header">
+          <p class="eyebrow">Event Overview</p>
+          <h2>What makes this weekend special</h2>
+        </div>
+        <div class="overview-grid">
+          <article>
+            <h3>Built for every kind of runner</h3>
+            <p>
+              Whether you want a fast 5K, a steady 10K, or the headline half
+              marathon, every route starts and ends near the same celebration zone.
+            </p>
+          </article>
+          <article>
+            <h3>Simple logistics</h3>
+            <p>
+              The site uses semantic sections, a clear schedule table, and a
+              native validated form so users can scan details quickly and register
+              with confidence.
+            </p>
+          </article>
+          <article>
+            <h3>Community-first atmosphere</h3>
+            <p>
+              Expect route music stations, local vendors, spectator guides, and a
+              volunteer team ready to make first-time runners feel welcome.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section section--split" aria-labelledby="route-title">
+        <div class="section__copy">
+          <p class="eyebrow">Route Highlights</p>
+          <h2 id="route-title">Three race choices, one shared finish-line energy</h2>
+          <p>
+            The project uses lists and semantic grouping to present route choices
+            clearly. Each option keeps the markup human-readable and easy to style.
+          </p>
+          <ul class="route-list">
+            <li>
+              <strong>5K Spark Loop</strong>
+              A quick, flat route through the arts district and riverside plaza.
+            </li>
+            <li>
+              <strong>10K Current Course</strong>
+              Two neighborhoods, two bridge views, and a steady final push.
+            </li>
+            <li>
+              <strong>Half Marathon Main Event</strong>
+              Long waterfront stretches, city skyline turns, and a dramatic final
+              kilometer through the finish village.
+            </li>
+          </ul>
+        </div>
+        <aside class="section__panel" aria-labelledby="prep-title">
+          <p class="eyebrow">Preparation Checklist</p>
+          <h3 id="prep-title">Bring these on race morning</h3>
+          <ol class="prep-list">
+            <li>Government ID and race confirmation email</li>
+            <li>Weather-appropriate layers and pinned bib</li>
+            <li>Reusable bottle for the recovery zone</li>
+            <li>One calm breathing minute before the gun goes off</li>
+          </ol>
+        </aside>
+      </section>
+
+      <section class="section" id="schedule" aria-labelledby="schedule-title">
+        <div class="section__header">
+          <p class="eyebrow">Schedule Table</p>
+          <h2 id="schedule-title">Weekend schedule at a glance</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Day</th>
+                <th scope="col">Time</th>
+                <th scope="col">Event</th>
+                <th scope="col">Location</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Saturday</th>
+                <td>4:00 PM</td>
+                <td>Packet pickup opens</td>
+                <td>Riverlight Hall</td>
+              </tr>
+              <tr>
+                <th scope="row">Saturday</th>
+                <td>6:30 PM</td>
+                <td>Community warmup walk</td>
+                <td>Festival Lawn</td>
+              </tr>
+              <tr>
+                <th scope="row">Sunday</th>
+                <td>6:15 AM</td>
+                <td>Half marathon start</td>
+                <td>Bridge Gate</td>
+              </tr>
+              <tr>
+                <th scope="row">Sunday</th>
+                <td>7:10 AM</td>
+                <td>10K current course</td>
+                <td>Bridge Gate</td>
+              </tr>
+              <tr>
+                <th scope="row">Sunday</th>
+                <td>7:45 AM</td>
+                <td>5K spark loop</td>
+                <td>Bridge Gate</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <th scope="row">Finish Village</th>
+                <td colspan="3">Open until 1:00 PM with music, recovery snacks, and photo stations.</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </section>
+
+      <section class="section section--gallery" aria-labelledby="gallery-title">
+        <div class="section__header">
+          <p class="eyebrow">Featured Highlights</p>
+          <h2 id="gallery-title">What runners remember most</h2>
+        </div>
+        <div class="gallery-grid">
+          <article>
+            <h3>Sunrise bridge start</h3>
+            <p>Cool light, calm river air, and a wide-open opening stretch.</p>
+          </article>
+          <article>
+            <h3>Neighborhood music stations</h3>
+            <p>Local artists line the route to keep the energy high.</p>
+          </article>
+          <article>
+            <h3>Finish village</h3>
+            <p>Recovery snacks, sponsor activations, and a celebration lawn.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section section--faq" id="faq" aria-labelledby="faq-title">
+        <div class="section__header">
+          <p class="eyebrow">FAQ</p>
+          <h2 id="faq-title">Frequently asked questions</h2>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>Can beginners run the 5K?</summary>
+            <p>
+              Yes. The 5K is designed to be approachable for first-time runners,
+              joggers, and run-walk participants.
+            </p>
+          </details>
+          <details>
+            <summary>Do I need to print my registration?</summary>
+            <p>
+              No. A digital confirmation email and a government ID are enough for
+              packet pickup.
+            </p>
+          </details>
+          <details>
+            <summary>Can I transfer my entry to another runner?</summary>
+            <p>
+              Transfers close one week before race day so the volunteer team can
+              update bib and timing records.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="section section--register" id="register" aria-labelledby="register-title">
+        <div class="section__header">
+          <p class="eyebrow">Registration Form</p>
+          <h2 id="register-title">Reserve your race weekend spot</h2>
+          <p>
+            This form demonstrates labels, grouped controls, textarea usage, radio
+            inputs, select menus, and native HTML validation.
+          </p>
+        </div>
+
+        <form class="registration-form" action="#" method="get">
+          <div class="form-grid">
+            <div class="field">
+              <label for="runner-name">Full name</label>
+              <input id="runner-name" name="runnerName" type="text" minlength="3" required />
+            </div>
+            <div class="field">
+              <label for="runner-email">Email address</label>
+              <input id="runner-email" name="email" type="email" required />
+            </div>
+            <div class="field">
+              <label for="runner-city">City</label>
+              <input id="runner-city" name="city" type="text" required />
+            </div>
+            <div class="field">
+              <label for="runner-shirt">Shirt size</label>
+              <select id="runner-shirt" name="shirtSize" required>
+                <option value="">Choose a size</option>
+                <option value="xs">XS</option>
+                <option value="s">S</option>
+                <option value="m">M</option>
+                <option value="l">L</option>
+                <option value="xl">XL</option>
+              </select>
+            </div>
+          </div>
+
+          <fieldset class="choice-group">
+            <legend>Choose your race distance</legend>
+            <label><input type="radio" name="distance" value="5k" required /> 5K Spark Loop</label>
+            <label><input type="radio" name="distance" value="10k" /> 10K Current Course</label>
+            <label><input type="radio" name="distance" value="half" /> Half Marathon</label>
+          </fieldset>
+
+          <fieldset class="choice-group">
+            <legend>Optional add-ons</legend>
+            <label><input type="checkbox" name="addonPacketMail" value="yes" /> Mail my packet</label>
+            <label><input type="checkbox" name="addonVolunteer" value="yes" /> Send volunteer opportunities</label>
+          </fieldset>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="confidence">How confident do you feel about race day?</label>
+              <input id="confidence" name="confidence" type="range" min="1" max="10" value="6" />
+            </div>
+            <div class="field field--full">
+              <label for="notes">Anything our volunteers should know?</label>
+              <textarea
+                id="notes"
+                name="notes"
+                rows="4"
+                placeholder="Pacing goals, accessibility needs, or helpful context"
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="field field--checkbox">
+            <label>
+              <input type="checkbox" name="termsAccepted" value="yes" required />
+              I understand this is a fictional demo site and native validation is for learning purposes only.
+            </label>
+          </div>
+
+          <button class="button button--solid" type="submit">Submit registration</button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Riverlight Run Weekend is a fictional project created for HTML mastery practice.</p>
+      <a href="../../index.html">Back to the mastery hub</a>
+    </footer>
+
+    <script src="./theme.js"></script>
+  </body>
+</html>

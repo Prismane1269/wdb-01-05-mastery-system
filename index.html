@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <meta
+      name="description"
+      content="A full mastery learning system for The Web Developer Bootcamp sections 01 through 05."
+    />
+    <title>WDB 01-05 Mastery System</title>
+    <script>
+      (function () {
+        try {
+          var storedTheme = localStorage.getItem("wdb015_theme");
+          var theme =
+            storedTheme ||
+            (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+          document.documentElement.dataset.theme = theme;
+        } catch (error) {
+          document.documentElement.dataset.theme = "dark";
+        }
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./assets/css/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="Phase navigation">
+        <div class="sidebar__brand">
+          <p class="eyebrow">Curriculum Build</p>
+          <h1>Web Developer Bootcamp 01-05 Mastery</h1>
+          <p class="sidebar__copy">
+            Transcript-driven learning hub with deep teaching, drills, and a real
+            static website project.
+          </p>
+        </div>
+
+        <div class="progress-panel">
+          <div class="progress-panel__header">
+            <span>Progress</span>
+            <strong id="progressPercent">0%</strong>
+          </div>
+          <div class="progress-bar" aria-hidden="true">
+            <div class="progress-bar__fill" id="progressBarFill"></div>
+          </div>
+          <p class="progress-panel__meta">
+            <span id="visitedCount">0</span> phase sections visited
+          </p>
+        </div>
+
+        <nav class="phase-nav" id="phaseNav"></nav>
+
+        <div class="sidebar__footer">
+          <div class="theme-switcher">
+            <p class="theme-switcher__label">Color Theme</p>
+            <div class="theme-toggle" role="group" aria-label="Choose color theme">
+              <button class="theme-toggle__option" type="button" data-theme-value="light">
+                Day
+              </button>
+              <button class="theme-toggle__option" type="button" data-theme-value="dark">
+                Night
+              </button>
+            </div>
+          </div>
+          <a class="sidebar__link" href="./projects/marathon-mastery-site/index.html">
+            Open companion project
+          </a>
+          <a class="sidebar__link" href="./README.md">Read implementation notes</a>
+        </div>
+      </aside>
+
+      <div class="main-shell">
+        <header class="mobile-bar">
+          <button
+            class="mobile-bar__button"
+            id="menuToggle"
+            type="button"
+            aria-controls="sidebar"
+            aria-expanded="false"
+          >
+            Menu
+          </button>
+          <div>
+            <p class="eyebrow">WDB 01-05</p>
+            <p class="mobile-bar__title">Mastery Hub</p>
+          </div>
+          <div class="theme-toggle theme-toggle--compact" role="group" aria-label="Choose color theme">
+            <button class="theme-toggle__option" type="button" data-theme-value="light">
+              Day
+            </button>
+            <button class="theme-toggle__option" type="button" data-theme-value="dark">
+              Night
+            </button>
+          </div>
+        </header>
+
+        <main id="app" tabindex="-1"></main>
+      </div>
+    </div>
+
+    <div class="overlay" id="overlay" hidden></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="./assets/js/content/module-01-05.js"></script>
+    <script src="./assets/js/render.js"></script>
+    <script src="./assets/js/app.js"></script>
+  </body>
+</html>
